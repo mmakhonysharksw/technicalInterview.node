@@ -1,0 +1,49 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Station {
+  id                    String                @id @default(uuid())
+  num                   Int
+  lat                   Float
+  lon                   Float
+  status                Status                @default(AVAILABLE)
+  fastCharge            Boolean               @default(false)
+  serialNumber          String                @unique
+  address               String
+  flexProgram           Boolean               @default(false)
+  maxPower              Int
+  managerOrganizationId Int?
+  managed               ManagerOrganization?  @relation(fields: [managerOrganizationId], references: [id])
+  powerCategoryId       Int?
+  powerCategory         PowerCategory?        @relation(fields: [powerCategoryId], references: [id])
+  @@index([lat, lon])
+}
+
+model ManagerOrganization {
+  id               Int       @id @default(autoincrement())
+  organizationName String    @unique
+  stations         Station[]
+}
+
+model PowerCategory {
+  id       Int       @id @default(autoincrement())
+  category String    @unique
+  stations Station[]
+}
+
+enum Status {
+  AVAILABLE
+  OUTOFSERVICE
+  OCCUPIED
+}
+
+

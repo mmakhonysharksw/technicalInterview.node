@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - DATABASE_URL=file:./dev.db
+      - CACHE_TTL=300
+    volumes:
+      - ./dev.db:/app/dev.db
+    restart: unless-stopped
+

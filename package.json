@@ -1,0 +1,65 @@
+{
+  "name": "electric-charging-stations-api",
+  "version": "1.0.0",
+  "description": "API that provides information about electric charging stations",
+  "homepage": "https://github.com/mmakhonysharksw/technicalInterview.node#readme",
+  "bugs": {
+    "url": "https://github.com/mmakhonysharksw/technicalInterview.node/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mmakhonysharksw/technicalInterview.node.git"
+  },
+  "license": "ISC",
+  "author": "mykola makhonin",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc && node dist/src/index.js",
+    "dev": "nodemon src/index.ts",
+    "lint": "eslint",
+    "format": "prettier --write ./**/*.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@faker-js/faker": "^10.1.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^24.10.2",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@typescript-eslint/eslint-plugin": "^8.49.0",
+    "@typescript-eslint/parser": "^8.49.0",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.8",
+    "nodemon": "^3.1.11",
+    "npm": "^11.7.0",
+    "prettier": "^3.7.4",
+    "prisma": "^7.1.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.49.0"
+  },
+  "dependencies": {
+    "@asteasolutions/zod-to-openapi": "^8.2.0",
+    "@prisma/adapter-better-sqlite3": "^7.1.0",
+    "@prisma/client": "^7.1.0",
+    "@types/swagger-ui-express": "^4.1.8",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "install": "^0.13.0",
+    "morgan": "^1.10.1",
+    "node-cache": "^5.1.2",
+    "pino": "^9.14.0",
+    "reflect-metadata": "^0.2.2",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "tsyringe": "^4.10.0",
+    "zod": "^4.1.13"
+  }
+}
